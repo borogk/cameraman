@@ -256,13 +256,13 @@ function void NextBufferValues(int t, int pathMode, int speedMode, int angleMode
         gaBufferSum -= gaBuffer[gaBufferIndex];
         gaBufferSum += ga;
         gaBuffer[gaBufferIndex] = ga;
-    }
 
-    // Advance the cyclic buffer index
-    gaBufferIndex++;
-    if (gaBufferIndex == gaBufferLen)
-    {
-        gaBufferIndex = 0;
+        // Advance the cyclic buffer index
+        gaBufferIndex++;
+        if (gaBufferIndex == gaBufferLen)
+        {
+            gaBufferIndex = 0;
+        }
     }
 }
 
