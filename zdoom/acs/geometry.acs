@@ -87,11 +87,11 @@ function int NextLinearValues(int t, int speedMode, int angleMode, int speed, bo
     if (speedMode == SPEED_MODE_DISTANCE)
     {
         int len = VectorLength(gx1 - gx0, gy1 - gy0);
-        progress = len > 0 ? FixedDiv(FixedMul(speed, t), len) : 1.0;
+        progress = speed > 0 ? len > 0 ? FixedDiv(FixedMul(speed, t), len) : 1.0 : 0.0;
     }
     else if (speedMode == SPEED_MODE_TIME)
     {
-        progress = speed > 0 ? FixedDiv(t, speed) : 1.0;
+        progress = speed > 0 ? FixedDiv(t, speed) : 0.0;
     }
 
     if (overshoot || progress < 1.0)
@@ -124,11 +124,11 @@ function int NextRadialValues(int t, int speedMode, int angleMode, int speed, bo
     if (speedMode == SPEED_MODE_DISTANCE)
     {
         int len = Abs(gra1 - gra0);
-        progress = len > 0 ? FixedDiv(FixedMul(speed, t), len) : 1.0;
+        progress = speed > 0 ? len > 0 ? FixedDiv(FixedMul(speed, t), len) : 1.0 : 0.0;
     }
     else if (speedMode == SPEED_MODE_TIME)
     {
-        progress = speed > 0 ? FixedDiv(t, speed) : 1.0;
+        progress = speed > 0 ? FixedDiv(t, speed) : 0.0;
     }
 
     int ra, r, cx, cy;
@@ -165,7 +165,7 @@ function int NextRadialValues(int t, int speedMode, int angleMode, int speed, bo
 
 function int NextBezierValues(int t, int angleMode, int speed, bool overshoot)
 {
-    int progress = speed > 0 ? FixedDiv(t, speed) : 1.0;
+    int progress = speed > 0 ? FixedDiv(t, speed) : 0.0;
 
     if (overshoot || progress < 1.0)
     {
@@ -190,7 +190,7 @@ function int NextBezierValues(int t, int angleMode, int speed, bool overshoot)
 
     if (angleMode == ANGLE_MODE_RELATIVE)
     {
-        p = speed > 0 ? FixedDiv(t - 1.0, speed) : 1.0;
+        p = speed > 0 ? FixedDiv(t - 1.0, speed) : 0.0;
         p2 = FixedMul(p, p);
         omp = 1.0 - p;
         omp2 = FixedMul(omp, omp);
