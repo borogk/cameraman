@@ -107,6 +107,7 @@ function int NextLinearValues(int t, int speedMode, int angleMode, int speed, bo
         gy = gy1;
         gz = gz1;
         ga = ga1;
+        progress = 1.0;
     }
 
     if (angleMode == ANGLE_MODE_RELATIVE)
@@ -148,6 +149,7 @@ function int NextRadialValues(int t, int speedMode, int angleMode, int speed, bo
         cy = gcy1;
         gz = gz1;
         ga = ga1;
+        progress = 1.0;
     }
 
     gx = cx + FixedMul(Cos(ra), r);
@@ -183,6 +185,7 @@ function int NextBezierValues(int t, int angleMode, int speed, bool overshoot)
         gy = gy2;
         gz = gz2;
         ga = ga1;
+        progress = 1.0;
     }
 
     if (angleMode == ANGLE_MODE_RELATIVE)
