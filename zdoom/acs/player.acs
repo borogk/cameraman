@@ -73,6 +73,7 @@ script "Cman_Play" (void)
     WarpNoCheck(GetCameraTid(), gx, gy, gz, ga, 0);
     if (warpPlayer)
     {
+        SetActorPitch(0, GetP0());
         WarpNoCheck(0, gx, gy, gz, ga, 0);
     }
     if (hidePlayer)
