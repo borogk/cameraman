@@ -69,10 +69,11 @@ script "Cman_Play" (void)
 
     Thing_Remove(GetCameraTid());
     SpawnSpot("CmanCamera", 0, GetCameraTid());
-    SetActorPitch(GetCameraTid(), GetP0());
+    SetActorPitch(GetCameraTid(), GetP0() + gdp);
     WarpNoCheck(GetCameraTid(), gx, gy, gz, ga, 0);
     if (warpPlayer)
     {
+        SetActorPitch(0, GetP0() + gdp);
         WarpNoCheck(0, gx, gy, gz, ga, 0);
     }
     if (hidePlayer)
